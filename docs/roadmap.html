@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project 9 — GPS/IMU Dead Reckoning · Plan</title>
+<title>Project 9 - GPS/IMU Dead Reckoning</title>
 <style>
   :root {
     --ink: #1f2937;
@@ -92,19 +92,6 @@
   tr:last-child td { border-bottom: none; }
   td a { color: var(--accent); }
 
-  .row { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
-  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
-  .box {
-    background: #fff; border-radius: 10px; padding: 16px 20px;
-    box-shadow: 0 2px 8px #0001; font-size: 13.5px;
-  }
-  .box h4 {
-    margin: 0 0 8px; font-size: 11.5px; text-transform: uppercase;
-    letter-spacing: .08em; color: var(--muted); font-weight: 600;
-  }
-  .box ul { margin: 0; padding-left: 18px; }
-  .box li { margin: 4px 0; }
-
   footer {
     margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line);
     font-size: 12.5px; color: var(--muted);
@@ -120,7 +107,7 @@
 <main>
 
 <header>
-  <h1>Project 9 — GPS/IMU Dead Reckoning</h1>
+  <h1>Project 9 · GPS/IMU Dead Reckoning</h1>
   <div class="sub">Overview plan · five stages · currently at stage 1</div>
   <div class="chips">
     <span class="chip">MCU <b>ESP32-WROOM-32</b></span>
@@ -133,7 +120,7 @@
 
 <div class="goal">
   <p>A node that trusts GPS while it is valid, and when GPS is cut or degraded,
-     carries position forward from the <b>last valid fix</b> using the IMU alone —
+     carries position forward from the <b>last valid fix</b> using the IMU alone,
      then shows how far that estimate drifted, on a map.</p>
 </div>
 
@@ -209,7 +196,7 @@
   <text x="669" y="288" font-size="10.5" text-anchor="middle" fill="#6b7280">observes and measures</text>
 </svg>
 <p>Two sensors feed one node over two buses; the node carries the entire decision on its own,
-and only reports. Everything on the right can be rebuilt from the recorded stream — which is
+and only reports. Everything on the right can be rebuilt from the recorded stream, which is
 why replay matters more than any single experiment.</p>
 </div>
 
@@ -226,7 +213,7 @@ that flickers is worse than no detector at all.</p>
 <table>
   <tr><th>Part</th><th>Interface</th><th>Role</th><th>Datasheet</th></tr>
   <tr>
-    <td>ESP32-WROOM-32</td><td>—</td><td>MCU, timing and telemetry</td>
+    <td>ESP32-WROOM-32</td><td>onboard</td><td>MCU, timing and telemetry</td>
     <td><a href="datasheets/esp32-wroom-32_datasheet_en.pdf">esp32-wroom-32</a></td>
   </tr>
   <tr>
@@ -247,11 +234,11 @@ that flickers is worse than no detector at all.</p>
     <h3>Study & setup<span class="now">current</span></h3>
     <p class="desc">Learn the equipment and the tools before building anything.</p>
     <ul>
-      <li>Datasheets are in <code>docs/datasheets</code> — pinouts, voltage levels, default rates.</li>
+      <li>Datasheets are in <code>docs/datasheets</code>: pinouts, voltage levels, default rates.</li>
       <li>Pick the frameworks and libraries; get the toolchain compiling and flashing.</li>
       <li>Wire it on the breadboard and read something real from each sensor.</li>
     </ul>
-    <div class="out">Output — a working bench setup and a clear picture of every component.</div>
+    <div class="out">Output: a working bench setup and a clear picture of every component.</div>
   </div>
 </div>
 
@@ -265,7 +252,7 @@ that flickers is worse than no detector at all.</p>
       <li>Sync the two streams to one clock and log everything to files.</li>
       <li>A small tool to replay those files offline, so algorithm work never needs a walk outside.</li>
     </ul>
-    <div class="out">Output — recorded data sessions and a way to work with them.</div>
+    <div class="out">Output: recorded data sessions and a way to work with them.</div>
   </div>
 </div>
 
@@ -275,11 +262,11 @@ that flickers is worse than no detector at all.</p>
     <h3>Core development</h3>
     <p class="desc">The two brains of the system.</p>
     <ul>
-      <li><b>GPS health:</b> decide when GPS can be trusted — Valid, Degraded, Lost.</li>
+      <li><b>GPS health:</b> decide when GPS can be trusted: Valid, Degraded, Lost.</li>
       <li><b>Estimator:</b> keep moving from the last good fix; a basic version and an improved one with drift control.</li>
       <li>Blend the two: snap back and correct when GPS returns.</li>
     </ul>
-    <div class="out">Output — a node that behaves correctly through a full outage cycle.</div>
+    <div class="out">Output: a node that behaves correctly through a full outage cycle.</div>
   </div>
 </div>
 
@@ -289,11 +276,11 @@ that flickers is worse than no detector at all.</p>
     <h3>Testing & evaluation</h3>
     <p class="desc">Turn behaviour into numbers.</p>
     <ul>
-      <li>Run the three scenarios: GPS valid, GPS cut, GPS restored — several times each.</li>
+      <li>Run the three scenarios: GPS valid, GPS cut, GPS restored, several times each.</li>
       <li>Measure position error, error growth over time and distance, detection delay, and recovery error.</li>
       <li>Produce the charts and tables for the report.</li>
     </ul>
-    <div class="out">Output — quantitative results that say how long the estimate stays usable.</div>
+    <div class="out">Output: quantitative results that say how long the estimate stays usable.</div>
   </div>
 </div>
 
@@ -307,31 +294,7 @@ that flickers is worse than no detector at all.</p>
       <li>Write-up: design choices, assumptions, limitations, results.</li>
       <li>Live demo of the full cycle, plus slides.</li>
     </ul>
-    <div class="out">Output — the finished, presentable project.</div>
-  </div>
-</div>
-
-<h2>Reference</h2>
-
-<div class="row">
-  <div class="box">
-    <h4>Final deliverables</h4>
-    <ul>
-      <li>Sensor node (GPS + IMU + MCU)</li>
-      <li>Embedded software</li>
-      <li>GPS condition detection</li>
-      <li>Path estimation algorithm</li>
-      <li>Path display interface</li>
-      <li>Quantitative error report</li>
-    </ul>
-  </div>
-  <div class="box">
-    <h4>Constraints to accept early</h4>
-    <ul>
-      <li>The MPU-6050 has no magnetometer — heading during an outage has no absolute reference; seed it from GPS and state the limitation.</li>
-      <li>The NEO-6M defaults to a slow update rate and must be reconfigured over UBX before it is useful.</li>
-      <li>Ground truth needs a hand-measured course, not just GPS after recovery.</li>
-    </ul>
+    <div class="out">Output: the finished, presentable project.</div>
   </div>
 </div>
 
