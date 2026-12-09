@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 9 — GPS/IMU Dead Reckoning · Plan</title>
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #0f766e;
+    --accent-soft: #ecfdf5;
+    --bg: #f3f4f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    margin: 0;
+    padding: 32px 20px 64px;
+    line-height: 1.65;
+  }
+  main { max-width: 820px; margin: 0 auto; }
+
+  header { margin-bottom: 24px; }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.02em; color: #0b3b37; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12px; padding: 3px 9px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line); color: var(--muted);
+  }
+  .chip b { color: var(--ink); font-weight: 600; }
+
+  .goal {
+    background: #fff; border-radius: 10px; padding: 18px 20px;
+    box-shadow: 0 2px 8px #0001; margin-bottom: 30px;
+    border-left: 4px solid var(--accent);
+  }
+  .goal p { margin: 0; font-size: 15px; }
+  .goal p + p { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+  h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .09em;
+    color: var(--muted); font-weight: 600; margin: 36px 0 14px;
+  }
+
+  .stage {
+    background: #fff; border-radius: 10px; padding: 18px 22px;
+    box-shadow: 0 2px 8px #0001; margin-bottom: 10px;
+    display: grid; grid-template-columns: 30px 1fr; gap: 14px;
+  }
+  .num {
+    font-size: 15px; font-weight: 700; color: var(--accent); padding-top: 2px;
+  }
+  .stage h3 { margin: 0; font-size: 16.5px; }
+  .stage p.desc { margin: 4px 0 10px; font-size: 14px; color: var(--muted); }
+  .stage ul { margin: 0 0 12px; padding-left: 20px; font-size: 13.5px; }
+  .stage li { margin: 3px 0; }
+  .out {
+    font-size: 12.5px; color: var(--accent); font-weight: 600;
+    padding-top: 10px; border-top: 1px dashed var(--line);
+  }
+
+  table {
+    width: 100%; border-collapse: collapse; background: #fff;
+    border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px #0001;
+    font-size: 13.5px;
+  }
+  th {
+    text-align: left; background: #f9fafb; color: var(--muted);
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em;
+    padding: 10px 14px; border-bottom: 1px solid var(--line);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td a { color: var(--accent); }
+
+  .row { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  .box {
+    background: #fff; border-radius: 10px; padding: 16px 20px;
+    box-shadow: 0 2px 8px #0001; font-size: 13.5px;
+  }
+  .box h4 {
+    margin: 0 0 8px; font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--muted); font-weight: 600;
+  }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 4px 0; }
+
+  footer {
+    margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--muted);
+  }
+  footer a { color: var(--accent); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; background: #f3f4f6; padding: 1px 5px; border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Project 9 — GPS/IMU Dead Reckoning</h1>
+  <div class="sub">Overview plan · five stages</div>
+  <div class="chips">
+    <span class="chip">MCU <b>ESP32-WROOM-32</b></span>
+    <span class="chip">GNSS <b>NEO-6M</b></span>
+    <span class="chip">IMU <b>MPU-6050</b></span>
+    <span class="chip">FW <b>PlatformIO + Arduino</b></span>
+    <span class="chip">Link <b>USB serial</b></span>
+  </div>
+</header>
+
+<div class="goal">
+  <p>A node that trusts GPS while it is valid, and when GPS is cut or degraded,
+     carries position forward from the <b>last valid fix</b> using the IMU alone —
+     then shows how far that estimate drifted, on a map.</p>
+</div>
+
+<h2>Hardware</h2>
+<table>
+  <tr><th>Part</th><th>Interface</th><th>Role</th><th>Datasheet</th></tr>
+  <tr>
+    <td>ESP32-WROOM-32</td><td>—</td><td>MCU, timing and telemetry</td>
+    <td><a href="datasheets/esp32-wroom-32_datasheet_en.pdf">esp32-wroom-32</a></td>
+  </tr>
+  <tr>
+    <td>u-blox NEO-6M</td><td>UART, NMEA</td><td>absolute position while valid</td>
+    <td><a href="datasheets/NEO-6_DataSheet_(GPS.G6-HW-09005).pdf">NEO-6</a></td>
+  </tr>
+  <tr>
+    <td>InvenSense MPU-6050</td><td>I2C</td><td>relative motion, 6-axis</td>
+    <td><a href="datasheets/MPU_6050.pdf">MPU-6050</a></td>
+  </tr>
+</table>
+
+<h2>Stages</h2>
+
+<div class="stage">
+  <div class="num">1</div>
+  <div>
+    <h3>Study & setup</h3>
+    <p class="desc">Learn the equipment and the tools before building anything.</p>
+    <ul>
+      <li>Datasheets for the NEO-6M, MPU-6050 and ESP32-WROOM-32; note pinouts, voltage levels and default rates.</li>
+      <li>Pick the frameworks and libraries; get the toolchain compiling and flashing.</li>
+      <li>Wire it on the breadboard and read something real from each sensor.</li>
+    </ul>
+    <div class="out">Output — a working bench setup and a clear picture of every component.</div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="num">2</div>
+  <div>
+    <h3>Data pipeline</h3>
+    <p class="desc">Get both sensors streaming, together, onto a record you can reuse.</p>
+    <ul>
+      <li>Calibrate the IMU; parse GPS position, speed, accuracy and time.</li>
+      <li>Sync the two streams to one clock and log everything to files.</li>
+      <li>A small tool to replay those files offline, so algorithm work never needs a walk outside.</li>
+    </ul>
+    <div class="out">Output — recorded data sessions and a way to work with them.</div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="num">3</div>
+  <div>
+    <h3>Core development</h3>
+    <p class="desc">The two brains of the system.</p>
+    <ul>
+      <li><b>GPS health:</b> decide when GPS can be trusted — Valid, Degraded, Lost.</li>
+      <li><b>Estimator:</b> keep moving from the last good fix; a basic version and an improved one with drift control.</li>
+      <li>Blend the two: snap back and correct when GPS returns.</li>
+    </ul>
+    <div class="out">Output — a node that behaves correctly through a full outage cycle.</div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="num">4</div>
+  <div>
+    <h3>Testing & evaluation</h3>
+    <p class="desc">Turn behaviour into numbers.</p>
+    <ul>
+      <li>Run the three scenarios: GPS valid, GPS cut, GPS restored — several times each.</li>
+      <li>Measure position error, error growth over time and distance, detection delay, and recovery error.</li>
+      <li>Produce the charts and tables for the report.</li>
+    </ul>
+    <div class="out">Output — quantitative results that say how long the estimate stays usable.</div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="num">5</div>
+  <div>
+    <h3>Delivery</h3>
+    <p class="desc">Make it visible and hand it over.</p>
+    <ul>
+      <li>A simple interface showing the GPS path, the estimated path and the gap between them.</li>
+      <li>Write-up: design choices, assumptions, limitations, results.</li>
+      <li>Live demo of the full cycle, plus slides.</li>
+    </ul>
+    <div class="out">Output — the finished, presentable project.</div>
+  </div>
+</div>
+
+<h2>Reference</h2>
+
+<div class="row">
+  <div class="box">
+    <h4>Final deliverables</h4>
+    <ul>
+      <li>Sensor node (GPS + IMU + MCU)</li>
+      <li>Embedded software</li>
+      <li>GPS condition detection</li>
+      <li>Path estimation algorithm</li>
+      <li>Path display interface</li>
+      <li>Quantitative error report</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h4>Constraints to accept early</h4>
+    <ul>
+      <li>The MPU-6050 has no magnetometer — heading during an outage has no absolute reference; seed it from GPS and state the limitation.</li>
+      <li>The NEO-6M defaults to a slow update rate and must be reconfigured over UBX before it is useful.</li>
+      <li>Ground truth needs a hand-measured course, not just GPS after recovery.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <a href="hardware-requirements.html">Hardware requirements</a> · source: <code>project.txt</code> lines 379–415 ·
+  <code>IoTLab-Projects (2).pdf</code> page 9
+</footer>
+
+</main>
+</body>
+</html>

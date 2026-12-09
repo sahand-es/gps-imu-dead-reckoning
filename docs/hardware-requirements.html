@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 9 Hardware Requirements</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #1f2937; background: #f3f4f6; }
+    body { max-width: 850px; margin: 0 auto; padding: 24px; line-height: 1.6; }
+    main { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 2px 8px #0001; }
+    h1 { margin-top: 0; color: #0f766e; }
+    h2 { margin-top: 28px; color: #374151; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Project 9 Hardware Requirements</h1>
+
+    <h2>Required hardware</h2>
+    <ul>
+      <li><strong>MCU:</strong> <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html">ESP32-DevKitC / ESP32-WROOM-32</a> — 48 available; use 1.</li>
+      <li><strong>GPS/GNSS:</strong> GPS module — 1 available; use 1. Confirm the exact model, antenna, UART interface, voltage, and operation.</li>
+      <li><strong>IMU:</strong> <a href="https://product.tdk.com/en/search/sensor/mortion-inertial/imu/info?part_no=MPU-6050">MPU-6050</a> — 50 available; use 1.</li>
+      <li><strong>Breadboard:</strong> 41 available; use 1.</li>
+      <li>Jumper wires.</li>
+      <li>A compatible USB cable for the ESP32; verify one of the 2 Arduino cables.</li>
+      <li>Stable 5 V USB power.</li>
+      <li>Laptop or desktop computer for programming and data logging.</li>
+    </ul>
+
+    <h2>Alternatives if required hardware is unavailable</h2>
+    <ul>
+      <li><strong>MCU:</strong> <a href="https://docs.arduino.cc/hardware/mega-2560">Arduino Mega 2560</a> — 3 available; <a href="https://www.raspberrypi.com/products/raspberry-pi-3-model-b/">Raspberry Pi 3</a> — 17 available; or ESP32-CAM — 2 available.</li>
+      <li><strong>GPS/GNSS:</strong> <a href="https://www.u-blox.com/en/product/neo-m8-series">u-blox NEO-M8N</a> or <a href="https://www.u-blox.com/en/product/neo-m9n-module">u-blox NEO-M9N</a>.</li>
+      <li><strong>IMU:</strong> <a href="https://www.invensense.tdk.com/en-us/products/9-axis/icm-20948">TDK InvenSense ICM-20948</a> or <a href="https://www.st.com/en/mems-and-sensors/lsm6ds3tr-c.html">ST LSM6DS3TR-C</a>.</li>
+      <li><strong>USB/programming:</strong> use the lab USB-to-serial module or serial interface module if the board’s USB connection is unavailable.</li>
+    </ul>
+
+    <p>Any replacement must provide compatible communication interfaces and voltage levels. Confirm the exact board pinout before wiring.</p>
+  </main>
+</body>
+</html>
