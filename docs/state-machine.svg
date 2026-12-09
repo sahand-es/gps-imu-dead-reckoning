@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300"
+     role="img" aria-label="GPS validity state machine">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/>
+    </marker>
+    <marker id="head-amber" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <marker id="head-red" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="head-green" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <circle cx="160" cy="126" r="54" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="160" y="122" font-family="system-ui, sans-serif" font-size="14" font-weight="700"
+        text-anchor="middle" fill="#0f766e">VALID</text>
+  <text x="160" y="140" font-family="system-ui, sans-serif" font-size="10"
+        text-anchor="middle" fill="#0f766e">trusted</text>
+
+  <circle cx="410" cy="126" r="54" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="410" y="122" font-family="system-ui, sans-serif" font-size="13" font-weight="700"
+        text-anchor="middle" fill="#b45309">DEGRADED</text>
+  <text x="410" y="140" font-family="system-ui, sans-serif" font-size="10"
+        text-anchor="middle" fill="#b45309">doubted</text>
+
+  <circle cx="660" cy="126" r="54" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="660" y="122" font-family="system-ui, sans-serif" font-size="14" font-weight="700"
+        text-anchor="middle" fill="#b91c1c">LOST</text>
+  <text x="660" y="140" font-family="system-ui, sans-serif" font-size="10"
+        text-anchor="middle" fill="#b91c1c">on IMU alone</text>
+
+  <line x1="218" y1="106" x2="352" y2="106" stroke="#b45309" stroke-width="1.5"
+        marker-end="url(#head-amber)"/>
+  <text x="285" y="97" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">accuracy drops,</text>
+  <text x="285" y="110" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">jump, contradiction</text>
+
+  <line x1="352" y1="148" x2="218" y2="148" stroke="#0f766e" stroke-width="1.5"
+        marker-end="url(#head-green)"/>
+  <text x="285" y="164" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">several clean fixes</text>
+
+  <line x1="468" y1="106" x2="602" y2="106" stroke="#b91c1c" stroke-width="1.5"
+        marker-end="url(#head-red)"/>
+  <text x="535" y="97" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">no fresh fix,</text>
+  <text x="535" y="110" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">or it stays wrong</text>
+
+  <line x1="602" y1="148" x2="468" y2="148" stroke="#0f766e" stroke-width="1.5"
+        marker-end="url(#head-green)"/>
+  <text x="535" y="164" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">fix reacquired</text>
+
+  <line x1="160" y1="180" x2="160" y2="196" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="160" y="212" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">position from GPS;</text>
+  <text x="160" y="226" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">fix seeds heading</text>
+
+  <line x1="410" y1="180" x2="410" y2="196" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="410" y="212" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">still using GPS,</text>
+  <text x="410" y="226" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">trust reduced</text>
+
+  <line x1="660" y1="180" x2="660" y2="196" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="660" y="212" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">estimator carries</text>
+  <text x="660" y="226" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#6b7280">the last valid fix</text>
+
+  <text x="410" y="268" font-family="system-ui, sans-serif" font-size="10.5"
+        text-anchor="middle" fill="#9ca3af">hysteresis both ways — no single bad fix flips the state</text>
+</svg>
